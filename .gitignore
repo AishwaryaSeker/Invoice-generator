@@ -1,0 +1,13 @@
+.venv/
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+backend/.env
+*.db
+*.sqlite3
+backend/uploads/
+.vscode/
+.DS_Store
+Thumbs.db

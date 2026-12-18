@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Invoice Generator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">Invoice<span>AI</span></div>
+    <nav class="steps" id="stepNav">
+      <button type="button" data-step="1" class="active">1. Template</button>
+      <button type="button" data-step="2">2. Saved</button>
+      <button type="button" data-step="3">3. AI Chat</button>
+      <button type="button" data-step="4">4. Invoice</button>
+      <button type="button" data-step="5">History</button>
+    </nav>
+    <div id="modeBadge" class="auth-badge">Direct Workflow</div>
+  </header>
+
+  <main class="container">
+    <p id="statusBanner" class="banner hidden no-print"></p>
+
+    <div id="appPanels">
+      <!-- Screen 1 -->
+      <section id="step1" class="panel grid-2">
+        <div class="card">
+          <h2>Step 1: Create &amp; Customize Template</h2>
+          <form id="templateForm">
+            <input type="text" id="companyName" placeholder="From Name (e.g. Olivia Wilson)" required />
+            <textarea id="companyAddress" placeholder="From Address (e.g. 123 Anywhere St., Any City)" required></textarea>
+            <div class="row-2">
+              <input type="email" id="companyEmail" placeholder="From Email (e.g. hello@reallygreatsite.com)" required />
+              <input type="text" id="companyPhone" placeholder="Phone Number" />
+            </div>
+            <div class="row-2">
+              <input type="text" id="taxId" placeholder="Tax ID / GSTIN (optional)" />
+              <input type="color" id="brandColor" value="#3d3d3d" />
+            </div>
+            <div class="row-2">
+              <select id="fontStyle">
+                <option value="Inter">Inter (Clean Sans)</option>
+                <option value="Helvetica">Helvetica</option>
+                <option value="Georgia">Georgia</option>
+              </select>
+              <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" />
+            </div>
+            <div class="row-2">
+              <input type="text" id="defaultPaymentMethod" placeholder="Payment Method (e.g. Cash)" value="Cash" />
+              <input type="text" id="defaultNote" placeholder="Note (e.g. Thank you for choosing us!)" value="Thank you for choosing us!" />
+            </div>
+            <textarea id="bankDetails" placeholder="Bank / Payment Details (optional)"></textarea>
+            <button type="submit" class="btn-primary">Save &amp; Set Template</button>
+          </form>
+        </div>
+
+        <div class="card preview-card">
+          <h3 class="no-print">Live Template Preview</h3>
+          <div id="liveTemplatePreview"></div>
+        </div>
+      </section>
+
+      <!-- Screen 2 -->
+      <section id="step2" class="panel hidden">
+        <div class="card">
+          <h2>Step 2: Template Saved &amp; Ready</h2>
+          <div id="savedTemplateView"></div>
+          <div class="actions">
+            <button type="button" id="editTemplateBtn" class="btn-secondary">Edit Template</button>
+            <button type="button" id="toChatBtn" class="btn-primary">Continue to AI Chat</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 3 -->
+      <section id="step3" class="panel hidden grid-2">
+        <div class="card">
+          <h2>Step 3: Tell the AI Chatbot What You Sold</h2>
+          <div id="chatMessages" class="chat-box"></div>
+          <form id="chatForm" class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="e.g. Billed to Studio Shodwe: Logo 1 for $500, Banner (2x6m) 2 for $45" required />
+            <button type="submit" class="btn-primary">Send</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Extracted Invoice Draft</h3>
+          <div id="draftPreview" class="draft-box">No items extracted yet.</div>
+          <button type="button" id="confirmDraftBtn" class="btn-primary" disabled>Confirm &amp; Generate Invoice</button>
+        </div>
+      </section>
+
+      <!-- Screen 4 -->
+      <section id="step4" class="panel hidden">
+        <div class="card invoice-wrapper">
+          <div class="actions no-print" style="margin-top:0;margin-bottom:16px;">
+            <button type="button" id="downloadPdfBtn" class="btn-primary">Download / Print PDF</button>
+            <button type="button" id="shareInvoiceBtn" class="btn-secondary">Copy Share Link</button>
+          </div>
+          <div id="invoiceDetails"></div>
+        </div>
+      </section>
+
+      <!-- History -->
+      <section id="step5" class="panel hidden">
+        <div class="card">
+          <h2>Invoice History</h2>
+          <div class="row-3">
+            <input type="text" id="searchInv" placeholder="Search 000001 or client..." />
+            <input type="date" id="startDate" />
+            <input type="date" id="endDate" />
+          </div>
+          <button type="button" id="filterInvBtn" class="btn-secondary">Filter</button>
+          <div id="historyList"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
